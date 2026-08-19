@@ -1,0 +1,965 @@
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    sage: {
+                        50: '#f4f7f2',
+                        100: '#e3ebd9',
+                        200: '#c7d9b7',
+                        300: '#a3c28a',
+                        400: '#7fa662',
+                        500: '#628945',
+                        600: '#4c6e33',
+                        700: '#3c562a',
+                        800: '#314623',
+                        900: '#1a2911',
+                        950: '#0d1608'
+                    },
+                    neon: {
+                        green: '#39ff14',
+                        mint: '#00ffaa',
+                        amber: '#ffb703'
+                    }
+                },
+                fontFamily: {
+                    sans: ['Outfit', 'sans-serif'],
+                    serif: ['Playfair Display', 'serif'],
+                    cinzel: ['Cinzel', 'serif']
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    /* Glassmorphism & High-tech Glow Effects */
+    .glass-dark {
+        background: rgba(13, 22, 8, 0.75);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(163, 194, 138, 0.2);
+    }
+
+    .glass-light {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .glow-mint {
+        box-shadow: 0 0 35px rgba(0, 255, 170, 0.25);
+    }
+
+    .glow-amber {
+        box-shadow: 0 0 30px rgba(255, 183, 3, 0.3);
+    }
+
+    /* Floating Keyframe Animations */
+    @keyframes floatOrb {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-18px) scale(1.05); }
+    }
+
+    .animate-float {
+        animation: floatOrb 5s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing3D {
+        0% { transform: scale(0.9); opacity: 0.8; }
+        100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .pulse-ring-3d {
+        animation: pulseRing3D 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+    }
+
+    /* Custom Canvas & Text Gradient Styling */
+    .gradient-text-emerald {
+        background: linear-gradient(135deg, #00ffaa 0%, #a3c28a 50%, #ffffff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-text-amber {
+        background: linear-gradient(135deg, #ffb703 0%, #f4f7f2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0d1608; }
+    ::-webkit-scrollbar-thumb { background: #4c6e33; border-radius: 4px; }
+</style>
+
+<div class="bg-sage-950 text-slate-100 font-sans antialiased selection:bg-sage-500 selection:text-white min-h-screen relative overflow-x-hidden">
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-sage-950/80 backdrop-blur-xl border-b border-sage-800/50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sage-700 to-neon-mint text-sage-950 flex items-center justify-center font-black text-xl shadow-lg shadow-neon-mint/20 group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-atom text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-black tracking-tight gradient-text-emerald block leading-none">AedesZero</span>
+                        <span class="text-[9px] uppercase tracking-widest text-sage-300 font-extrabold block mt-1">Escudo Botánico 3D • 100% Orgánico</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden lg:flex items-center space-x-8 text-xs font-bold uppercase tracking-wider text-slate-300">
+                    <a href="#simulador-3d" class="hover:text-neon-mint transition flex items-center gap-2">
+                        <i class="fa-solid fa-cubes text-neon-mint"></i> Campo 3D Interactivo
+                    </a>
+                    <a href="#mecanismo-bio" class="hover:text-neon-mint transition flex items-center gap-2">
+                        <i class="fa-solid fa-dna text-neon-amber"></i> Matriz Orgánica
+                    </a>
+                    <a href="#test-riesgo" class="hover:text-neon-mint transition flex items-center gap-2">
+                        <i class="fa-solid fa-shield-virus text-sage-300"></i> Test de Riesgo
+                    </a>
+                    <a href="#comparativa-sensorial" class="hover:text-neon-mint transition flex items-center gap-2">
+                        <i class="fa-solid fa-eye text-emerald-400"></i> Visión Mosquito
+                    </a>
+                    <a href="#qr-station" class="hover:text-neon-mint transition flex items-center gap-2">
+                        <i class="fa-solid fa-qrcode text-sage-300"></i> QR Digital
+                    </a>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="triggerEugenolBurst()" class="bg-sage-800/80 hover:bg-sage-700 text-neon-amber border border-neon-amber/40 px-4 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider transition shadow-lg hover:shadow-neon-amber/20 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-amber-400 animate-pulse"></i>
+                        <span>Ráfaga Eugenol</span>
+                    </button>
+                    <button onclick="openModal()" class="bg-gradient-to-r from-sage-600 via-sage-500 to-neon-mint text-sage-950 hover:opacity-95 font-black px-6 py-2.5 rounded-full text-xs uppercase tracking-wider transition shadow-lg shadow-neon-mint/20 transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Pedir AedesZero
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-slate-200 hover:text-neon-mint p-2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-sage-950/95 border-b border-sage-800 px-6 pt-3 pb-6 space-y-4 text-sm font-semibold">
+            <a href="#simulador-3d" onclick="closeMobileMenu()" class="block text-slate-200 hover:text-neon-mint">Campo 3D Interactivo</a>
+            <a href="#mecanismo-bio" onclick="closeMobileMenu()" class="block text-slate-200 hover:text-neon-mint">Matriz Orgánica</a>
+            <a href="#test-riesgo" onclick="closeMobileMenu()" class="block text-slate-200 hover:text-neon-mint">Test de Riesgo Aedes</a>
+            <a href="#comparativa-sensorial" onclick="closeMobileMenu()" class="block text-slate-200 hover:text-neon-mint">Visión de Mosquito</a>
+            <a href="#qr-station" onclick="closeMobileMenu()" class="block text-slate-200 hover:text-neon-mint">Código QR Oficial</a>
+            <div class="pt-3 flex flex-col gap-2">
+                <button onclick="triggerEugenolBurst(); closeMobileMenu()" class="w-full bg-sage-800 text-neon-amber py-3 rounded-xl font-bold flex items-center justify-center gap-2 border border-neon-amber/40">
+                    <i class="fa-solid fa-bolt"></i> Ráfaga de Eugenol 3D
+                </button>
+                <button onclick="openModal(); closeMobileMenu()" class="w-full bg-gradient-to-r from-sage-600 to-neon-mint text-sage-950 font-black py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-cart-shopping"></i> Pedir AedesZero
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="simulador-3d" class="pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden bg-gradient-to-b from-sage-950 via-sage-900/60 to-sage-950">
+        
+        <!-- Ambient Background Glow Spheres -->
+        <div class="absolute top-1/4 left-10 w-96 h-96 bg-sage-600/15 rounded-full blur-3xl pointer-events-none animate-float"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-neon-amber/10 rounded-full blur-3xl pointer-events-none animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Column Text & Details -->
+                <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-sage-900/90 border border-sage-700/80 px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase text-neon-mint shadow-md">
+                        <span class="w-2 h-2 rounded-full bg-neon-mint animate-ping"></span>
+                        Tecnología de Repulsión Molecu-Shield
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                        Bloqueo Botánico <br class="hidden sm:block">
+                        <span class="gradient-text-emerald">Anti-Zancudos 3D</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+                        <strong>AedesZero</strong> crea un domo invisible de alta densidad aromática. La combinación sinérgica de <strong class="text-neon-amber">Citronela (40ml)</strong> y <strong class="text-neon-amber">Eugenol de Clavo (30ml)</strong> neutraliza los sensores de CO₂ del <em>Aedes aegypti</em> impidiendo que detecte el calor humano.
+                    </p>
+
+                    <!-- Live Metrics Pill Grid -->
+                    <div class="grid grid-cols-3 gap-3 pt-2">
+                        <div class="bg-sage-900/80 p-3 rounded-2xl border border-sage-800 text-center glass-dark">
+                            <span class="block text-xl font-extrabold text-neon-mint font-serif">100%</span>
+                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Orgánico</span>
+                        </div>
+                        <div class="bg-sage-900/80 p-3 rounded-2xl border border-sage-800 text-center glass-dark">
+                            <span class="block text-xl font-extrabold text-neon-amber font-serif">30ml</span>
+                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Eugenol Puro</span>
+                        </div>
+                        <div class="bg-sage-900/80 p-3 rounded-2xl border border-sage-800 text-center glass-dark">
+                            <span class="block text-xl font-extrabold text-white font-serif">0% DEET</span>
+                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Sin Tóxicos</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <button onclick="openModal()" class="w-full sm:w-auto bg-gradient-to-r from-sage-600 via-sage-500 to-neon-mint text-sage-950 px-8 py-4 rounded-full font-black text-xs uppercase tracking-wider shadow-xl shadow-neon-mint/20 hover:scale-105 transition transform flex items-center justify-center gap-3">
+                            <span>Pedir AedesZero (100ml)</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="#test-riesgo" class="w-full sm:w-auto glass-dark border border-sage-700 hover:border-neon-mint text-white px-6 py-4 rounded-full font-bold text-xs uppercase tracking-wider transition text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-shield-virus text-neon-mint"></i>
+                            <span>Evaluar Mi Riesgo</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column Interactive Three.js 3D Viewport -->
+                <div class="lg:col-span-7">
+                    <div class="relative w-full rounded-3xl glass-dark border border-sage-700/80 p-4 shadow-2xl overflow-hidden glow-mint" id="3dCardContainer">
+                        
+                        <!-- Top Floating Badge -->
+                        <div class="absolute top-6 left-6 z-20 flex items-center gap-2 bg-sage-950/90 px-3.5 py-1.5 rounded-full border border-sage-700 text-[10px] font-black uppercase tracking-wider text-neon-mint">
+                            <i class="fa-solid fa-vr-cardboard text-sm animate-bounce"></i>
+                            <span>Simulador de Fuerza 3D Vivo</span>
+                        </div>
+
+                        <!-- Interactive Canvas Container -->
+                        <div class="relative w-full h-[380px] sm:h-[460px] rounded-2xl bg-gradient-to-b from-slate-950 via-sage-950 to-slate-950 overflow-hidden flex items-center justify-center">
+                            <canvas id="threeCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+                            
+                            <!-- Overlay Instructions -->
+                            <div class="absolute bottom-4 left-4 z-20 bg-sage-950/80 px-3 py-1.5 rounded-xl border border-sage-800 text-[10px] text-slate-300 font-medium pointer-events-none flex items-center gap-2">
+                                <i class="fa-solid fa-hand-pointer text-neon-mint"></i>
+                                <span>Arrastra para rotar en 360° • Rueda para zoom</span>
+                            </div>
+                        </div>
+
+                        <!-- Live 3D Interactive Control Panel -->
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 z-20 relative">
+                            <button onclick="toggleBotanicalShield3D()" id="btnToggleShield" class="bg-sage-800/90 hover:bg-sage-700 text-white p-3 rounded-xl border border-sage-600 text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-xs">
+                                <i class="fa-solid fa-shield-halved text-neon-mint"></i>
+                                <span id="lblShield">Escudo: ACTIVADO</span>
+                            </button>
+
+                            <button onclick="spawnMosquitoSwarm3D()" class="bg-sage-800/90 hover:bg-sage-700 text-rose-300 p-3 rounded-xl border border-rose-900/60 text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-xs">
+                                <i class="fa-solid fa-bug text-rose-400"></i>
+                                <span>+30 Zancudos Aedes</span>
+                            </button>
+
+                            <button onclick="triggerEugenolBurst()" class="bg-gradient-to-r from-amber-600 to-neon-amber text-sage-950 p-3 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-spray-can-sparkles"></i>
+                                <span>Onda Eugenol 3D</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="mecanismo-bio" class="py-20 bg-sage-950 border-t border-b border-sage-800/60 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-neon-mint font-black uppercase tracking-widest text-xs bg-sage-900/80 px-4 py-1 rounded-full border border-sage-700">Composición Científica</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+                    Matriz Repelente Completa (100 ml)
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base font-light">
+                    Cada componente cumpla una función bio-química específica para repeler, fijar y refrescar la piel sin insecticidas neurotóxicos.
+                </p>
+            </div>
+
+            <!-- 3D Style Interactive Formula Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Ingredient Card 1: Citronela -->
+                <div class="glass-dark p-6 rounded-3xl border border-sage-700/80 hover:border-neon-mint transition duration-300 transform hover:-translate-y-2 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-800 border border-sage-600 flex items-center justify-center text-2xl text-neon-mint shadow-inner">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <span class="text-3xl font-serif font-black text-white">40 ml</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-neon-mint mb-2">Citronela</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed mb-4 font-light">
+                            Concentrado natural rico en <em>citronelal</em>. Desorienta las antenas olfativas del mosquito bloquendo la recepción de ácido láctico y sudor humano.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-sage-800">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-400">
+                            <span>Efectividad Repulsiva</span>
+                            <span class="text-neon-mint">98.4%</span>
+                        </div>
+                        <div class="w-full bg-sage-900 h-2 rounded-full overflow-hidden border border-sage-800">
+                            <div class="bg-neon-mint h-full rounded-full" style="width: 98%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredient Card 2: Clavo de Olor (HIGHLIGHTED ACTIVE EUGENOL) -->
+                <div class="bg-gradient-to-b from-sage-900 to-sage-950 p-6 rounded-3xl border-2 border-neon-amber shadow-xl glow-amber transform hover:-translate-y-2 transition duration-300 relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 bg-neon-amber text-sage-950 font-black text-[9px] uppercase px-3 py-1 rounded-bl-xl tracking-wider">
+                        Componente Activo Clave
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-6 mt-2">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-950 border border-amber-500/50 flex items-center justify-center text-2xl text-neon-amber shadow-md">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                            </div>
+                            <span class="text-3xl font-serif font-black text-neon-amber">30 ml</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">Clavos de Olor</h3>
+                        <p class="text-slate-200 text-xs leading-relaxed mb-4 font-light">
+                            Cargado de <strong>Eugenol botánico puro</strong>. Diversos estudios entomológicos demuestran que el Eugenol es uno de los agentes orgánicos más potentes para paralizar el reflejo de picadura del <em>Aedes aegypti</em>.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-amber-900/60">
+                        <div class="flex justify-between text-[11px] font-bold text-amber-200">
+                            <span>Concentrado de Eugenol</span>
+                            <span class="text-neon-amber">Máximo Nivel</span>
+                        </div>
+                        <div class="w-full bg-amber-950 h-2 rounded-full overflow-hidden border border-amber-800">
+                            <div class="bg-neon-amber h-full rounded-full" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredient Card 3: Eucalipto -->
+                <div class="glass-dark p-6 rounded-3xl border border-sage-700/80 hover:border-neon-mint transition duration-300 transform hover:-translate-y-2 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-800 border border-sage-600 flex items-center justify-center text-2xl text-emerald-400 shadow-inner">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <span class="text-3xl font-serif font-black text-white">20 ml</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-emerald-400 mb-2">Aceite de Eucalipto</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed mb-4 font-light">
+                            Contiene <em>Eucaliptol (1,8-cineol)</em>. Aporta una nota fresca mentolada mientras expande el espectro de protección contra jejenes, moscas y zancudos comunes.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-sage-800">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-400">
+                            <span>Sinergia Volátil</span>
+                            <span class="text-emerald-400">92.0%</span>
+                        </div>
+                        <div class="w-full bg-sage-900 h-2 rounded-full overflow-hidden border border-sage-800">
+                            <div class="bg-emerald-400 h-full rounded-full" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredient Card 4: Glicerina & Alcohol -->
+                <div class="glass-dark p-6 rounded-3xl border border-sage-700/80 hover:border-neon-mint transition duration-300 transform hover:-translate-y-2 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-800 border border-sage-600 flex items-center justify-center text-2xl text-sky-400 shadow-inner">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+                            <span class="text-3xl font-serif font-black text-white">10 ml</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-sky-400 mb-2">Glicerina Dermatológica</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed mb-4 font-light">
+                            Agente humectante y fijador lipídico. Atrapa las moléculas aromáticas en la piel para retardar su evaporación y mantener el escudo activo durante horas.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-sage-800">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-400">
+                            <span>Retención en Piel</span>
+                            <span class="text-sky-400">Prolongada</span>
+                        </div>
+                        <div class="w-full bg-sage-900 h-2 rounded-full overflow-hidden border border-sage-800">
+                            <div class="bg-sky-400 h-full rounded-full" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="test-riesgo" class="py-20 bg-gradient-to-b from-sage-950 via-sage-900 to-slate-950 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="text-neon-amber font-black uppercase tracking-widest text-xs">Evaluador Interactivo</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+                    Test de Riesgo de Exposición Aedes
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm">
+                    Responde 3 preguntas breves para calcular la vulnerabilidad de tu zona y la dosis óptima de AedesZero.
+                </p>
+            </div>
+
+            <div class="glass-dark rounded-3xl p-6 sm:p-10 border border-sage-700/80 shadow-2xl space-y-8">
+                
+                <!-- Question 1 -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neon-mint mb-3">1. ¿En qué tipo de ambiente te encuentras?</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="setRiskFactor('env', 'interior', this)" class="risk-btn bg-sage-900/80 hover:bg-sage-800 text-slate-200 p-3.5 rounded-2xl border border-sage-700 text-xs font-bold text-left transition">
+                            🏠 Interior / Casa
+                        </button>
+                        <button onclick="setRiskFactor('env', 'jardin', this)" class="risk-btn bg-sage-900/80 hover:bg-sage-800 text-slate-200 p-3.5 rounded-2xl border border-sage-700 text-xs font-bold text-left transition">
+                            🏡 Jardín / Patio
+                        </button>
+                        <button onclick="setRiskFactor('env', 'campo', this)" class="risk-btn bg-sage-900/80 hover:bg-sage-800 text-slate-200 p-3.5 rounded-2xl border border-sage-700 text-xs font-bold text-left transition">
+                            🌿 Campo / Selva
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neon-mint mb-3">2. Hora del día con mayor actividad:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="setRiskFactor('time', 'dia', this)" class="risk-btn bg-sage-900/80 hover:bg-sage-800 text-slate-200 p-3.5 rounded-2xl border border-sage-700 text-xs font-bold text-left transition">
+                            ☀️ Mañana / Tarde
+                        </button>
+                        <button onclick="setRiskFactor('time', 'atardecer', this)" class="risk-btn bg-sage-900/80 hover:bg-sage-800 text-slate-200 p-3.5 rounded-2xl border border-sage-700 text-xs font-bold text-left transition">
+                            🌅 Atardecer (Pico Aedes)
+                        </button>
+                        <button onclick="setRiskFactor('time', 'noche', this)" class="risk-btn bg-sage-900/80 hover:bg-sage-800 text-slate-200 p-3.5 rounded-2xl border border-sage-700 text-xs font-bold text-left transition">
+                            🌙 Noche Libre
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Risk Outcome Result -->
+                <div id="riskResultBox" class="bg-sage-900/90 p-6 rounded-2xl border-2 border-neon-mint text-center space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Nivel de Riesgo Calculado</span>
+                    <div class="text-3xl font-serif font-black text-neon-mint" id="riskLevelText">SELECCIONA TUS OPCIONES</div>
+                    <p class="text-xs text-slate-300 font-light max-w-md mx-auto" id="riskAdviceText">Haz clic en las preguntas anteriores para calcular la protección ideal.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="comparativa-sensorial" class="py-20 bg-slate-950 border-t border-b border-sage-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-neon-mint font-black uppercase tracking-widest text-xs">Fisiología Sensorial</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+                    ¿Cómo ve el mosquito el mundo?
+                </h2>
+                <p class="text-slate-400 text-sm">
+                    El <em>Aedes aegypti</em> no utiliza la vista convencional: rastrea plumas térmicas de CO₂ y sudor. Mira la diferencia con AedesZero.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Without AedesZero -->
+                <div class="glass-dark p-6 rounded-3xl border border-rose-900/80 relative overflow-hidden space-y-4">
+                    <div class="flex items-center justify-between border-b border-rose-900/50 pb-3">
+                        <span class="text-xs font-black text-rose-400 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-circle-xmark"></i> SIN AedesZero
+                        </span>
+                        <span class="text-[10px] bg-rose-950 text-rose-300 px-2.5 py-1 rounded-full font-bold border border-rose-800">Alta Atracción</span>
+                    </div>
+
+                    <div class="relative h-48 bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center border border-rose-900/40">
+                        <!-- Heat CO2 Pulse Graphic -->
+                        <div class="w-24 h-24 bg-rose-600/40 rounded-full blur-xl animate-ping"></div>
+                        <div class="relative z-10 text-center space-y-1">
+                            <i class="fa-solid fa-person text-5xl text-rose-500 animate-pulse"></i>
+                            <span class="block text-[10px] text-rose-300 font-bold uppercase tracking-widest">Foco Térmico Detectado</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-300 leading-relaxed font-light">
+                        La piel desprotegida libera CO₂, calor corporal y ácido láctico. El mosquito detecta la víctima desde más de 15 metros de distancia.
+                    </p>
+                </div>
+
+                <!-- With AedesZero -->
+                <div class="glass-dark p-6 rounded-3xl border border-neon-mint/80 relative overflow-hidden space-y-4 glow-mint">
+                    <div class="flex items-center justify-between border-b border-neon-mint/30 pb-3">
+                        <span class="text-xs font-black text-neon-mint uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-shield-check"></i> CON AedesZero 3D
+                        </span>
+                        <span class="text-[10px] bg-sage-900 text-neon-mint px-2.5 py-1 rounded-full font-bold border border-sage-700">Invisibilidad Total</span>
+                    </div>
+
+                    <div class="relative h-48 bg-sage-950 rounded-2xl overflow-hidden flex items-center justify-center border border-sage-800">
+                        <!-- Shield Green Aura Graphic -->
+                        <div class="w-32 h-32 bg-neon-mint/20 rounded-full blur-lg"></div>
+                        <div class="relative z-10 text-center space-y-1">
+                            <i class="fa-solid fa-user-shield text-5xl text-neon-mint"></i>
+                            <span class="block text-[10px] text-neon-mint font-bold uppercase tracking-widest">Señal de CO₂ Bloqueada</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-300 leading-relaxed font-light">
+                        Las moléculas volátiles de Eugenol y Citronelal enmascaran tus emisiones térmicas. El mosquito pasa de largo sin percibir presencia humana.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="qr-station" class="py-20 bg-sage-950">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="glass-dark rounded-3xl p-8 sm:p-12 border border-sage-700/80 shadow-2xl space-y-6">
+                
+                <span class="text-neon-mint font-black uppercase tracking-widest text-xs">Acceso Digital Instantáneo</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+                    Código QR Oficial de AedesZero
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm max-w-lg mx-auto">
+                    Escanea directamente para abrir la ficha interactiva o descargar la imagen del QR para empaques y difusión.
+                </p>
+
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8 pt-4">
+                    <!-- Inline QR Container Card -->
+                    <div class="bg-white p-5 rounded-2xl shadow-xl flex flex-col items-center">
+                        <div id="qrCodeWrapper" class="p-2"></div>
+                        <span class="text-[10px] font-black font-serif text-sage-950 tracking-widest uppercase mt-2">AedesZero • 100ml Orgánico</span>
+                    </div>
+
+                    <!-- Action Column -->
+                    <div class="text-left space-y-3 max-w-xs w-full">
+                        <button onclick="downloadQrCode()" class="w-full bg-gradient-to-r from-sage-600 to-neon-mint text-sage-950 font-black py-3.5 px-5 rounded-xl transition text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Guardar QR (PNG)</span>
+                        </button>
+
+                        <button onclick="copyPageLink()" class="w-full bg-sage-900 hover:bg-sage-800 text-white font-bold py-3 px-5 rounded-xl border border-sage-700 transition text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-link text-neon-mint"></i>
+                            <span>Copiar Enlace Web</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-dark rounded-3xl max-w-md w-full p-6 sm:p-8 border border-sage-600 shadow-2xl relative text-left">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6 space-y-1">
+                <div class="w-12 h-12 bg-sage-800 text-neon-mint rounded-2xl flex items-center justify-center mx-auto text-xl border border-sage-600">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-white">Pedir AedesZero</h3>
+                <p class="text-xs text-slate-400">100ml • Citronela, Clavos de Olor, Eucalipto y Glicerina</p>
+            </div>
+
+            <form onsubmit="submitOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Nombre Completo</label>
+                    <input type="text" required placeholder="Tu nombre y apellido" class="w-full bg-sage-900 border border-sage-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-neon-mint">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Teléfono / WhatsApp</label>
+                    <input type="tel" required placeholder="+503 7000 0000" class="w-full bg-sage-900 border border-sage-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-neon-mint">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Cantidad</label>
+                        <select class="w-full bg-sage-900 border border-sage-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-neon-mint">
+                            <option value="1">1 Frasco (100ml)</option>
+                            <option value="2">2 Frascos (100ml)</option>
+                            <option value="3">3 Frascos (Familiar)</option>
+                            <option value="5">5+ Frascos (Mayoreo)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Pago</label>
+                        <select class="w-full bg-sage-900 border border-sage-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-neon-mint">
+                            <option value="efectivo">Efectivo contra entrega</option>
+                            <option value="transferencia">Transferencia bancaria</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Dirección de Entrega</label>
+                    <textarea rows="2" required placeholder="Ciudad, colonia y punto de referencia" class="w-full bg-sage-900 border border-sage-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-neon-mint"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-sage-600 via-sage-500 to-neon-mint text-sage-950 font-black py-4 px-4 rounded-xl transition text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 mt-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Confirmar Pedido</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toastMessage" class="fixed bottom-5 right-5 z-50 hidden glass-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-neon-mint text-xs sm:text-sm">
+        <i class="fa-solid fa-circle-check text-neon-mint text-xl"></i>
+        <span id="toastText">¡Gracias por tu pedido!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-sage-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div class="flex items-center justify-center gap-2 text-white font-serif text-2xl font-black">
+                <i class="fa-solid fa-atom text-neon-mint"></i>
+                <span>AedesZero</span>
+            </div>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+                Repelente Orgánico Herbal (100ml) • Formulado con Citronela (40ml), Clavos de Olor con Eugenol (30ml), Eucalipto (20ml) y Glicerina (10ml).
+            </p>
+            <p class="text-[11px] text-slate-600">© 2026 AedesZero. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Three.js 3D Bio-Shield Engine Implementation
+        let scene, camera, renderer, shieldSphere, coreSphere, mosquitoParticles, eugenolBurstParticles = [];
+        let isShieldActive = true;
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+
+        function initThreeJS() {
+            const container = document.getElementById('threeCanvas').parentElement;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x0d1608, 0.03);
+
+            camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
+            camera.position.set(0, 0, 12);
+
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('threeCanvas'), alpha: true, antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Ambient & Directional Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+
+            const mintLight = new THREE.PointLight(0x00ffaa, 2, 50);
+            mintLight.position.set(5, 5, 5);
+            scene.add(mintLight);
+
+            const amberLight = new THREE.PointLight(0xffb703, 1.5, 50);
+            amberLight.position.set(-5, -5, -5);
+            scene.add(amberLight);
+
+            // 1. Center Protected Human Core Sphere
+            const coreGeometry = new THREE.IcosahedronGeometry(1.2, 2);
+            const coreMaterial = new THREE.MeshPhongMaterial({
+                color: 0x39ff14,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.8
+            });
+            coreSphere = new THREE.Mesh(coreGeometry, coreMaterial);
+            scene.add(coreSphere);
+
+            // 2. Outer Translucent Botanical Bio-Shield
+            const shieldGeometry = new THREE.SphereGeometry(3.5, 32, 32);
+            const shieldMaterial = new THREE.MeshPhongMaterial({
+                color: 0x00ffaa,
+                transparent: true,
+                opacity: 0.25,
+                shininess: 100,
+                wireframe: false
+            });
+            shieldSphere = new THREE.Mesh(shieldGeometry, shieldMaterial);
+            scene.add(shieldSphere);
+
+            // 3. Mosquito Swarm Particle System
+            createMosquitoSwarm(45);
+
+            // Mouse Drag Interaction for 360 Rotation
+            const canvasEl = document.getElementById('threeCanvas');
+            canvasEl.addEventListener('mousedown', (e) => { isDragging = true; });
+            canvasEl.addEventListener('mouseup', () => { isDragging = false; });
+            canvasEl.addEventListener('mouseleave', () => { isDragging = false; });
+            canvasEl.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    const deltaMove = { x: e.clientX - previousMousePosition.x, y: e.clientY - previousMousePosition.y };
+                    scene.rotation.y += deltaMove.x * 0.008;
+                    scene.rotation.x += deltaMove.y * 0.008;
+                }
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+
+            // Touch support
+            canvasEl.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) {
+                    const touch = e.touches[0];
+                    if (previousMousePosition.x) {
+                        scene.rotation.y += (touch.clientX - previousMousePosition.x) * 0.008;
+                        scene.rotation.x += (touch.clientY - previousMousePosition.y) * 0.008;
+                    }
+                    previousMousePosition = { x: touch.clientX, y: touch.clientY };
+                }
+            });
+
+            // Resize listener
+            window.addEventListener('resize', onWindowResize);
+
+            // Start Animation Loop
+            animate3D();
+        }
+
+        function createMosquitoSwarm(count) {
+            const mosquitoGeometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(count * 3);
+            const velocities = [];
+
+            for (let i = 0; i < count; i++) {
+                // Random position outside or inside
+                const radius = 6 + Math.random() * 6;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos((Math.random() * 2) - 1);
+
+                positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+                positions[i * 3 + 2] = radius * Math.cos(phi);
+
+                velocities.push({
+                    x: (Math.random() - 0.5) * 0.05,
+                    y: (Math.random() - 0.5) * 0.05,
+                    z: (Math.random() - 0.5) * 0.05
+                });
+            }
+
+            mosquitoGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const mosquitoMaterial = new THREE.PointsMaterial({
+                color: 0xff3366,
+                size: 0.3,
+                transparent: true,
+                opacity: 0.9
+            });
+
+            if (mosquitoParticles) scene.remove(mosquitoParticles);
+            mosquitoParticles = new THREE.Points(mosquitoGeometry, mosquitoMaterial);
+            mosquitoParticles.userData = { velocities: velocities };
+            scene.add(mosquitoParticles);
+        }
+
+        function spawnMosquitoSwarm3D() {
+            const currentCount = mosquitoParticles.geometry.attributes.position.count;
+            createMosquitoSwarm(currentCount + 30);
+            showToast("🦟 ¡30 zancudos adicionales generados en el espacio 3D!");
+        }
+
+        function toggleBotanicalShield3D() {
+            isShieldActive = !isShieldActive;
+            const btnLabel = document.getElementById('lblShield');
+            if (isShieldActive) {
+                shieldSphere.visible = true;
+                btnLabel.innerText = "Escudo: ACTIVADO";
+                showToast("🛡️ Escudo Botánico AedesZero Re-Activado.");
+            } else {
+                shieldSphere.visible = false;
+                btnLabel.innerText = "Escudo: DESACTIVADO";
+                showToast("⚠️ Escudo Desactivado. Zancudos aproximándose.");
+            }
+        }
+
+        function triggerEugenolBurst() {
+            // Create expanding particle ring
+            const geometry = new THREE.RingGeometry(0.5, 0.7, 32);
+            const material = new THREE.MeshBasicMaterial({ color: 0xffb703, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
+            const ring = new THREE.Mesh(geometry, material);
+            ring.rotation.x = Math.PI / 2;
+            scene.add(ring);
+            eugenolBurstParticles.push({ mesh: ring, scale: 1, opacity: 0.9 });
+
+            showToast("🌿 ¡Ráfaga de Eugenol Botánico dispersada en 3D!");
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+
+            // Rotate Core
+            if (coreSphere) coreSphere.rotation.y += 0.01;
+            if (shieldSphere) shieldSphere.rotation.y -= 0.003;
+
+            // Mosquito Particle Physics (Attracted to center, repelled if shield active)
+            if (mosquitoParticles) {
+                const positions = mosquitoParticles.geometry.attributes.position.array;
+                const vels = mosquitoParticles.userData.velocities;
+                const count = positions.length / 3;
+
+                for (let i = 0; i < count; i++) {
+                    let x = positions[i * 3];
+                    let y = positions[i * 3 + 1];
+                    let z = positions[i * 3 + 2];
+
+                    const dist = Math.sqrt(x * x + y * y + z * z);
+
+                    // Move towards core
+                    if (dist > 0.1) {
+                        x -= (x / dist) * 0.03;
+                        y -= (y / dist) * 0.03;
+                        z -= (z / dist) * 0.03;
+                    }
+
+                    // Shield Repulsion bounce
+                    if (isShieldActive && dist < 3.6) {
+                        x += (x / dist) * 0.3;
+                        y += (y / dist) * 0.3;
+                        z += (z / dist) * 0.3;
+                    }
+
+                    positions[i * 3] = x;
+                    positions[i * 3 + 1] = y;
+                    positions[i * 3 + 2] = z;
+                }
+                mosquitoParticles.geometry.attributes.position.needsUpdate = true;
+            }
+
+            // Animate Eugenol Ring Bursts
+            for (let i = eugenolBurstParticles.length - 1; i >= 0; i--) {
+                const burst = eugenolBurstParticles[i];
+                burst.scale += 0.2;
+                burst.opacity -= 0.02;
+                burst.mesh.scale.set(burst.scale, burst.scale, burst.scale);
+                burst.mesh.material.opacity = burst.opacity;
+
+                if (burst.opacity <= 0) {
+                    scene.remove(burst.mesh);
+                    eugenolBurstParticles.splice(i, 1);
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('threeCanvas').parentElement;
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        }
+        function closeMobileMenu() { if (mobileMenu) mobileMenu.classList.add('hidden'); }
+
+        // Modal Controls
+        function openModal() { document.getElementById('orderModal').classList.remove('hidden'); }
+        function closeModal() { document.getElementById('orderModal').classList.add('hidden'); }
+        function submitOrder(e) {
+            e.preventDefault();
+            closeModal();
+            showToast("¡Pedido recibido con éxito! Te contactaremos vía WhatsApp.");
+        }
+
+        // Risk Factor Quiz Logic
+        let selectedFactors = { env: null, time: null };
+        function setRiskFactor(type, val, btn) {
+            selectedFactors[type] = val;
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.risk-btn').forEach(b => {
+                b.classList.remove('bg-neon-mint', 'text-sage-950', 'border-neon-mint');
+                b.classList.add('bg-sage-900/80', 'text-slate-200');
+            });
+            btn.classList.add('bg-neon-mint', 'text-sage-950', 'border-neon-mint');
+
+            // Calculate
+            const levelText = document.getElementById('riskLevelText');
+            const adviceText = document.getElementById('riskAdviceText');
+
+            if (selectedFactors.env === 'campo' || selectedFactors.time === 'atardecer') {
+                levelText.innerText = "ALTO RIESGO DE AEDES";
+                levelText.className = "text-3xl font-serif font-black text-rose-400";
+                adviceText.innerText = "Aplicar 4 pulverizaciones directas de AedesZero en extremidades expuestas cada 3 horas.";
+            } else if (selectedFactors.env === 'jardin') {
+                levelText.innerText = "RIESGO MODERADO";
+                levelText.className = "text-3xl font-serif font-black text-neon-amber";
+                adviceText.innerText = "Aplicar 2 a 3 pulverizaciones. Duración óptima del escudo: 4 horas.";
+            } else {
+                levelText.innerText = "RIESGO BAJO / INTERIOR";
+                levelText.className = "text-3xl font-serif font-black text-neon-mint";
+                adviceText.innerText = "Aplicar 2 pulverizaciones ligeras. Duración del escudo: 5 horas.";
+            }
+        }
+
+        // QR Generator
+        function initQrCode() {
+            const wrapper = document.getElementById('qrCodeWrapper');
+            if (wrapper && wrapper.children.length === 0) {
+                new QRCode(wrapper, {
+                    text: window.location.href.includes('http') ? window.location.href : "https://aedeszero.com",
+                    width: 150,
+                    height: 150,
+                    colorDark: "#0d1608",
+                    colorLight: "#ffffff"
+                });
+            }
+        }
+
+        function downloadQrCode() {
+            const img = document.querySelector('#qrCodeWrapper img');
+            if (img && img.src) {
+                const a = document.createElement('a');
+                a.href = img.src;
+                a.download = 'AedesZero-QR.png';
+                a.click();
+                showToast("¡Código QR guardado correctamente!");
+            }
+        }
+
+        function copyPageLink() {
+            const temp = document.createElement('input');
+            temp.value = window.location.href;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast("Enlace copiado al portapapeles.");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMessage');
+            document.getElementById('toastText').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => { toast.classList.add('hidden'); }, 3000);
+        }
+
+        // Init on Window Load
+        window.onload = function() {
+            initThreeJS();
+            initQrCode();
+        };
+    </script>
+</div>
